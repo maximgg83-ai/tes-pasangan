@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tes Kepribadian sebagai Pasangan</title>
+<style>
+:root{--bg:#fff5f7;--card:#fff;--tx:#3a2230;--mu:#8a6b79;--ac:#e0456f;--ac2:#fbd5df;--bd:#f0c9d5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1217;--card:#2a1b22;--tx:#f7e6ec;--mu:#b99aa8;--ac:#ff6b92;--ac2:#4a2634;--bd:#4a2f3b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1217;--card:#2a1b22;--tx:#f7e6ec;--mu:#b99aa8;--ac:#ff6b92;--ac2:#4a2634;--bd:#4a2f3b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:20px 14px}
+.w{width:100%;max-width:560px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px 20px;box-shadow:0 6px 24px rgba(224,69,111,.08)}
+h1{font-size:1.5rem;margin:0 0 8px;line-height:1.25}
+p{line-height:1.55;color:var(--mu);margin:0 0 14px}
+.btn{display:block;width:100%;text-align:left;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:14px 16px;font-size:1rem;margin-top:10px;cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover,.btn:focus-visible{border-color:var(--ac);background:var(--ac2);outline:none}
+.btn.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.go{text-align:center;background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600;margin-top:18px}
+.go:hover{background:var(--ac);opacity:.9}
+.top{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mu);margin-bottom:8px}
+.bar{height:8px;border-radius:99px;background:var(--ac2);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .3s}
+.dim{display:inline-block;font-size:.75rem;font-weight:600;color:var(--ac);background:var(--ac2);padding:4px 10px;border-radius:99px;margin-bottom:12px}
+.q{font-size:1.2rem;line-height:1.45;font-weight:600;margin:0 0 6px;min-height:3.6em}
+.big{font-size:2.6rem;font-weight:800;color:var(--ac);margin:0}
+.row{margin:12px 0}.row b{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:5px}
+.row span{color:var(--mu);font-weight:400}
+.back{background:none;border:none;color:var(--mu);cursor:pointer;font-size:.9rem;margin-top:14px;padding:4px;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="w"><div class="c" id="app"></div></div>
+<script>
+var D=[
+{n:"Komunikasi",t:"Sang Komunikator",d:"Kamu terbuka, jujur, dan pendengar yang baik. Pasanganmu jarang menebak-nebak isi hatimu.",q:["Saya terbuka menceritakan perasaan saya kepada pasangan.","Saya mendengarkan pasangan sampai selesai tanpa memotong.","-Saya lebih suka memendam masalah daripada membicarakannya.","Saya mudah mengucapkan “tolong” dan “maaf” kepada pasangan.","Saya rutin menanyakan kabar pasangan meski sedang sibuk.","-Saya sulit menyampaikan kebutuhan saya secara jelas.","Saya berusaha memahami maksud pasangan, bukan hanya kata-katanya.","Saya jujur walaupun kebenarannya kurang enak didengar.","-Saya sering menyimpan rahasia kecil dari pasangan.","Saya nyaman membahas topik serius seperti masa depan dan keuangan."]},
+{n:"Kasih Sayang",t:"Sang Romantis",d:"Kamu ekspresif dan suka memanjakan pasangan lewat kata, sentuhan, dan kejutan kecil.",q:["Saya senang mengungkapkan sayang lewat kata-kata.","Saya suka memberi kejutan kecil untuk pasangan.","Sentuhan fisik seperti genggaman tangan atau pelukan penting bagi saya.","-Saya merasa canggung menunjukkan kasih sayang.","Saya ingat tanggal dan hal-hal penting bagi pasangan.","-Saya jarang memuji pasangan.","Saya meluangkan waktu berdua tanpa gangguan ponsel.","Saya senang membantu pasangan tanpa diminta.","-Saya merasa kasih sayang tidak perlu sering diungkapkan.","Saya suka memberi hadiah yang bermakna."]},
+{n:"Komitmen",t:"Si Setia",d:"Kamu bisa diandalkan, menepati janji, dan memandang hubungan sebagai tujuan jangka panjang.",q:["Saya setia dan menjaga batasan dengan orang lain.","Saya menepati janji kepada pasangan.","Saya membayangkan masa depan jangka panjang bersama pasangan.","-Saya mudah tergoda mencari perhatian dari orang lain.","Saya tetap bertahan dan berusaha saat hubungan sedang sulit.","Saya menjadikan pasangan prioritas dalam keputusan besar.","-Saya mudah berpikir untuk menyerah saat ada masalah.","Saya bangga mengenalkan pasangan kepada keluarga dan teman.","Saya mau berkorban demi kebaikan hubungan.","-Saya sering membandingkan pasangan dengan orang lain."]},
+{n:"Kemandirian",t:"Si Mandiri",d:"Kamu stabil secara emosi dan memberi ruang. Hubunganmu sehat karena kamu utuh sebagai pribadi.",q:["Saya tetap punya waktu untuk hobi dan diri sendiri.","Saya tidak cemas ketika pasangan sibuk dengan urusannya.","Saya bisa bahagia tanpa harus selalu bersama pasangan.","-Saya merasa tidak berharga kalau pasangan tidak mengabari.","Saya percaya pasangan tanpa perlu mengecek ponselnya.","Saya punya tujuan hidup sendiri di luar hubungan.","-Saya mudah cemburu berlebihan.","Saya menghargai pertemanan pasangan.","-Saya bergantung pada pasangan untuk mengatur suasana hati saya.","Saya bisa mengambil keputusan sendiri tanpa takut ditinggalkan."]},
+{n:"Empati",t:"Sang Pendengar",d:"Kamu peka dan hangat. Pasanganmu merasa dipahami dan didukung saat senang maupun sulit.",q:["Saya peka ketika pasangan sedang tidak baik-baik saja.","Saya berusaha menghibur pasangan saat sedih.","Saya ikut senang atas keberhasilan pasangan.","-Saya menganggap masalah pasangan itu sepele.","Saya mencoba melihat masalah dari sudut pandang pasangan.","Saya sabar menghadapi sifat pasangan yang berbeda dari saya.","-Saya sulit memahami perasaan orang lain.","Saya menghargai pendapat pasangan walau berbeda.","Saya mendukung mimpi dan karier pasangan.","Saya mau menemani pasangan di masa sulitnya."]},
+{n:"Menyelesaikan Konflik",t:"Si Penenang",d:"Kamu dewasa saat berselisih: mencari solusi, bukan pemenang, dan mau berdamai lebih dulu.",q:["Saya tetap tenang saat bertengkar dengan pasangan.","Saya mudah meminta maaf lebih dulu.","-Saya suka mengungkit kesalahan lama saat berdebat.","Saya mencari solusi, bukan mencari siapa yang salah.","-Saya memilih diam berhari-hari saat marah.","Saya mau berkompromi demi jalan tengah.","-Saya mudah meledak atau berkata kasar saat emosi.","Saya memaafkan dengan tulus dan tidak menyimpan dendam.","Saya meminta jeda dulu jika emosi terlalu tinggi.","-Saya merasa harus selalu menang dalam perdebatan."]},
+{n:"Hubungan Jarak Jauh (LDR)",t:"Pejuang LDR",d:"Kamu tangguh menghadapi jarak. Komunikasi, kepercayaan, dan kesabaranmu membuat hubungan tetap terasa dekat.",q:["Saya tetap merasa dekat dengan pasangan meski terpisah jarak.","Saya rutin berkabar setiap hari, walau hanya singkat.","-Saya mudah curiga ketika pasangan sulit dihubungi.","Saya sabar menunggu waktu untuk bertemu.","Saya bisa mengatur waktu telepon atau video call di sela kesibukan masing-masing.","-Saya sering merasa lelah dan ingin menyerah karena jarak.","Saya rela menabung dan mengatur jadwal demi bertemu pasangan.","Saya dan pasangan punya rencana jelas kapan jarak ini berakhir.","-Saya merasa hubungan tanpa tatap muka tidak akan bertahan lama.","Saya senang berbagi cerita keseharian lewat foto, pesan suara, atau video."]}
+];
+var L=["Sangat setuju","Setuju","Netral","Tidak setuju","Sangat tidak setuju"],V=[5,4,3,2,1];
+var Q=[];for(var j=0;j<10;j++)for(var d=0;d<7;d++){var s=D[d].q[j],r=s[0]=="-";Q.push({d:d,r:r,t:r?s.slice(1):s});}
+var i=0,A=[],app=document.getElementById("app"),lock=false;
+function start(){i=0;A=[];lock=false;app.innerHTML='<h1>💞 Tes Kepribadian sebagai Pasangan</h1><p>70 pertanyaan singkat untuk melihat gaya kamu dalam berhubungan: komunikasi, kasih sayang, komitmen, kemandirian, empati, cara menyelesaikan konflik, dan ketahanan menjalani hubungan jarak jauh (LDR).</p><p>Jawab sejujur mungkin. Satu pertanyaan tampil satu per satu, dan otomatis lanjut setelah kamu memilih. Tidak ada jawaban benar atau salah.</p><button class="btn go" id="s">Mulai Tes</button>';document.getElementById("s").onclick=show;}
+function show(){lock=false;var q=Q[i],h='<div class="top"><span>Pertanyaan '+(i+1)+' dari 70</span><span>'+Math.round(i/70*100)+'%</span></div><div class="bar"><i style="width:'+(i/70*100)+'%"></i></div><span class="dim">'+D[q.d].n+'</span><p class="q" style="color:var(--tx)">'+q.t+'</p>';
+for(var k=0;k<5;k++)h+='<button class="btn'+(A[i]===k?' on':'')+'" data-k="'+k+'">'+L[k]+'</button>';
+if(i>0)h+='<button class="back" id="b">← Pertanyaan sebelumnya</button>';
+app.innerHTML=h;
+app.querySelectorAll(".btn").forEach(function(b){b.onclick=function(){if(lock)return;lock=true;A[i]=+b.dataset.k;b.classList.add("on");setTimeout(function(){i++;i<70?show():res();},220);};});
+var bb=document.getElementById("b");if(bb)bb.onclick=function(){i--;show();};}
+function res(){var S=[0,0,0,0,0,0,0];Q.forEach(function(q,n){var v=V[A[n]];S[q.d]+=q.r?6-v:v;});
+var P=S.map(function(x){return Math.round((x-10)/40*100);}),tot=Math.round(P.reduce(function(a,b){return a+b;},0)/7),hi=0,lo=0;
+P.forEach(function(p,x){if(p>P[hi])hi=x;if(p<P[lo])lo=x;});
+var msg=tot>=80?"Kamu pasangan yang sangat matang dan penuh perhatian.":tot>=65?"Kamu pasangan yang baik dengan fondasi kuat.":tot>=50?"Kamu punya potensi besar, tinggal diasah di beberapa sisi.":"Hubungan adalah proses belajar. Mulailah dari satu kebiasaan kecil.";
+var h='<p style="margin:0">Hasil kamu</p><h1>'+D[hi].t+'</h1><p class="big">'+tot+'%</p><p>'+msg+' '+D[hi].d+'</p>';
+P.forEach(function(p,x){h+='<div class="row"><b>'+D[x].n+'<span>'+p+'%</span></b><div class="bar" style="margin:0"><i style="width:'+p+'%"></i></div></div>';});
+h+='<p style="margin-top:16px"><b style="color:var(--tx)">Area untuk dikembangkan:</b> '+D[lo].n+' ('+P[lo]+'%). Mulai dengan satu langkah kecil setiap hari di area ini.</p><button class="btn go" id="r">Ulangi Tes</button>';
+app.innerHTML=h;document.getElementById("r").onclick=start;}
+start();
+</script>
+</body>
+</html>
